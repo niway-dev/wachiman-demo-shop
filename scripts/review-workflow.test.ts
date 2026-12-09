@@ -54,9 +54,9 @@ describe("review workflow (fork gate)", () => {
     expect(workflow.jobs.review?.uses).toMatch(/\.github\/workflows\/review\.yml@v\d+\.\d+\.\d+$/)
   })
 
-  test("pins release v1.22.2", () => {
+  test("pins release v2.0.0", () => {
     expect(workflow.jobs.review?.uses).toBe(
-      "niway-dev/wachiman/.github/workflows/review.yml@v1.22.2",
+      "niway-dev/wachiman/.github/workflows/review.yml@v2.0.0",
     )
   })
 })

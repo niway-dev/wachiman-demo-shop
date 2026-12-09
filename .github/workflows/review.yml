@@ -13,7 +13,7 @@ name: Wachiman review
 # `operator` is required by the reusable workflow. It only decides who may start a run by comment;
 # the automatic review never checks it.
 #
-# The `uses:` ref is an exact release tag, never a branch or the floating `v1`.
+# The `uses:` ref is an exact release tag, never a branch or a floating major tag such as `v2`.
 on:
   pull_request:
     types: [opened, ready_for_review, synchronize]
@@ -26,7 +26,7 @@ permissions:
 jobs:
   review:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    uses: niway-dev/wachiman/.github/workflows/review.yml@v1.22.2
+    uses: niway-dev/wachiman/.github/workflows/review.yml@v2.0.0
     with:
       operator: csdev19
     secrets:

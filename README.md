@@ -77,7 +77,7 @@ CI, on the owner's Claude subscription. It reads each diff and comments on bugs,
 attention to the paths in [`.wachiman.yml`](.wachiman.yml): authentication and checkout
 (critical) and pricing (high).
 
-The workflow is pinned to Wachiman v1.22.2, and `.wachiman.yml` turns on the comment rule
+The workflow is pinned to Wachiman v2.0.0 (an exact tag, not the floating `v2`), and `.wachiman.yml` turns on the comment rule
 (`review.comments_point_to_docs`): the review also reports each added code comment that is not a pointer
 to a document or a tool directive.
 
