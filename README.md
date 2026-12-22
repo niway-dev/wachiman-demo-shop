@@ -89,6 +89,9 @@ To turn it on, the owner adds the repository secret `CLAUDE_CODE_OAUTH_TOKEN` un
 Secrets and variables, Actions. Its value comes from `claude setup-token`. The operator login is
 fixed in the workflow, so no repository variable is needed.
 
+The workflow grants `actions: read` because Wachiman v2 counts the day's review runs. GitHub does not
+let a called workflow hold a permission its caller lacks, so without it the review fails to start.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
