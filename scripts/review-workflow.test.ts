@@ -61,7 +61,9 @@ describe("review workflow (fork gate)", () => {
   })
 
   test("pins an exact release tag", () => {
-    expect(workflow.jobs.review?.uses).toMatch(/\.github\/workflows\/review\.yml@v\d+\.\d+\.\d+(-beta\.\d+)?$/)
+    expect(workflow.jobs.review?.uses).toMatch(
+      /\.github\/workflows\/review\.yml@v\d+\.\d+\.\d+(-beta\.\d+)?$/,
+    )
   })
 
   test("pins release v2.0.0-beta.5", () => {
