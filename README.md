@@ -77,7 +77,7 @@ CI, on the owner's Claude subscription. It reads each diff and comments on bugs,
 attention to the paths in [`.wachiman.yml`](.wachiman.yml): authentication and checkout
 (critical) and pricing (high).
 
-The workflow is pinned to Wachiman v2.0.0 (an exact tag, not the floating `v2`), and `.wachiman.yml` turns on the comment rule
+The workflow is pinned to Wachiman v2.0.0-beta.5 (an exact tag, not the floating `v2`), and `.wachiman.yml` turns on the comment rule
 (`review.comments_point_to_docs`): the review also reports each added code comment that is not a pointer
 to a document or a tool directive.
 
@@ -88,6 +88,9 @@ give secrets to fork pull requests.
 To turn it on, the owner adds the repository secret `CLAUDE_CODE_OAUTH_TOKEN` under Settings,
 Secrets and variables, Actions. Its value comes from `claude setup-token`. The operator login is
 fixed in the workflow, so no repository variable is needed.
+
+The workflow grants `actions: read` because Wachiman v2 counts the day's review runs. GitHub does not
+let a called workflow hold a permission its caller lacks, so without it the review fails to start.
 
 ## License
 
