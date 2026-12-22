@@ -10,6 +10,7 @@ const source = readFileSync(file, "utf8")
 
 type Workflow = {
   on: Record<string, unknown> | string | string[]
+  permissions?: Record<string, string>
   jobs: Record<
     string,
     {
@@ -50,13 +51,22 @@ describe("review workflow (fork gate)", () => {
     expect(source).not.toContain("WACHIMAN_OPERATOR")
   })
 
-  test("pins an exact release tag", () => {
-    expect(workflow.jobs.review?.uses).toMatch(/\.github\/workflows\/review\.yml@v\d+\.\d+\.\d+$/)
+  test("grants the permissions the reusable workflow needs to start", () => {
+    expect(workflow.permissions).toEqual({
+      contents: "read",
+      "pull-requests": "write",
+      issues: "read",
+      actions: "read",
+    })
   })
 
-  test("pins release v2.0.0", () => {
+  test("pins an exact release tag", () => {
+    expect(workflow.jobs.review?.uses).toMatch(/\.github\/workflows\/review\.yml@v\d+\.\d+\.\d+(-beta\.\d+)?$/)
+  })
+
+  test("pins release v2.0.0-beta.5", () => {
     expect(workflow.jobs.review?.uses).toBe(
-      "niway-dev/wachiman/.github/workflows/review.yml@v2.0.0",
+      "niway-dev/wachiman/.github/workflows/review.yml@v2.0.0-beta.5",
     )
   })
 })
